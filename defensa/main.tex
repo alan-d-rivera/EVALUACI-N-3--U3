@@ -3,23 +3,24 @@
 \usepackage[spanish,es-nodecimaldot]{babel}
 \usepackage[a4paper,margin=2.4cm]{geometry}
 \usepackage{amsmath,booktabs,graphicx,siunitx,url}
-% Adaptación de la plantilla de informe U1: se conserva preámbulo, A4, 11 pt y margen 2.4 cm.
-% Límite de la entrega: 1 página, incluidos título, figuras, bibliografía y declaración.
-\title{Hito 3: defensa individual}
-\author{Nombre y apellido / equipo}
+
+\title{Hito 3: Defensa individual}
+\author{Alan Rivera / Commit: \texttt{[HASH\_COMPLETO\_COMMIT]}}
 \date{}
+
 \begin{document}
 \maketitle
-\section{Predicción y comprobación}
-Responda la pregunta publicada al comenzar la defensa. Máximo 120 palabras; cite una prueba de su propio trabajo.
 
-\section{Trazabilidad y límite}
-Localice el bloque solicitado (archivo, función y líneas). Máximo 120 palabras y un fragmento de hasta ocho líneas de código.
+\section{Predicci\'on y comprobaci\'on}
+Al duplicar $q$ sin cambiar otras entradas, tanto los desplazamientos, las tensiones y las reacciones en apoyos duplican su magnitud. Bajo elasticidad lineal y peque\~nas deformaciones, al duplicar la carga, se duplica el vector de fuerzas nodales, esto implica que se duplica $\mathbf{u}$, adem\'as de las tensiones y las reacciones. Para comprobarlo, se corre el mismo caso con $q$ y con $2q$, exigiendo $|u_{c,2q}-2u_{c,q}|\le 10^{-4}\text{ mm}$, $|\sigma_{x,2q}-2\sigma_{x,q}|\le 10^{-4}\text{ MPa}$ y $|R_{2q}-2R_q|\le 10^{-3}\text{ N}$. En \texttt{verificacion.csv}, las pruebas \texttt{P31}--\texttt{P33} (\texttt{escalamiento\_lineal\_u\_c}) respaldan esta proporcionalidad lineal dentro de $0.0001\text{ mm}$.
+
+\section{Trazabilidad y l\'imite}
+En \texttt{modelo.py}, la funci\'on \texttt{ejecutar\_caso}, con las entradas \texttt{mapdl}, \texttt{p}, \texttt{malla\_data}, \texttt{q}, \texttt{Ec}, \texttt{log\_path}, la l\'inea 64 limpia la sesi\'on previa y abre el preprocesador antes de cada caso, lo que equivale a \texttt{/CLEAR} en APDL, evitando arrastrar datos de corridas anteriores a las salidas como \texttt{u\_c\_mm}. En \texttt{verificacion.csv}, \texttt{M1\_APDL\_vs\_PY} comprueba $|u_{c,\text{APDL}}-u_{c,\text{Py}}|\le 10^{-5}\text{ mm}$ y $|R_{\text{APDL}}-R_{\text{Py}}|\le 10^{-3}\text{ N}$. Como limitaci\'on, esto no descarta errores compartidos del modelo, como usar tensi\'on plana o interfaz perfecta entre capas.
+Se puede consultar la documentación de PyMAPDL en \cite{pymapdl}.
 
 \section*{Declaración de uso de IA}
 Durante esta defensa no utilicé asistencia generativa ni ayuda de terceros. Identificador y commit del producto: completar.
 
-% Cite solo las fuentes efectivamente utilizadas. No deje citas de relleno.
 \bibliographystyle{plain}
 \bibliography{referencias}
 \end{document}
