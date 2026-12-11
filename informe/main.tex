@@ -3,29 +3,54 @@
 \usepackage[spanish,es-nodecimaldot]{babel}
 \usepackage[a4paper,margin=2.4cm]{geometry}
 \usepackage{amsmath,booktabs,graphicx,siunitx,url}
-% Adaptación de la plantilla de informe U1: se conserva preámbulo, A4, 11 pt y margen 2.4 cm.
-% Límite de la entrega: 3 páginas, incluidos título, figuras, bibliografía y declaración.
-\title{Hito 3: modelo automatizado y verificable}
-\author{Nombre y apellido / integrantes}
+
+\title{Hito 3: modelo automatizado y verificable de viga compuesta en flexi\'on}
+\author{Alan Rivera}
 \date{}
+
 \begin{document}
 \maketitle
+
 \section{Problema y objetivo}
-Indique la pregunta de trabajo y el alcance del modelo.
+Como referencia, véase \cite{pymapdl}.
+El trabajo automatiza y verifica un flujo reproducible en Python, PyMAPDL y Mechanical APDL para analizar una viga en flexi\'on compuesta por dos capas el\'asticas lineales, tanto de madera como de concreto, evaluando convergencia de malla, consistencia entre entornos y sensibilidad param\'etrica. Se responde c\'omo influye el refinamiento de malla y la variaci\'on de carga $q$ y m\'odulo el\'astico $E_c$ en la flecha central $|u_c|$ y en las tensiones axiales $\sigma_x$ en ambos materiales.
 
-\section{Datos, supuestos y método}
-Declare datos, unidades, contorno y procedimiento. Incluya una ecuación pertinente; cite una fuente oficial que sostenga una decisión.
+\section{Datos, supuestos y m\'etodo}
+El modelo bidimensional se resuelve en tensi\'on plana con espesor mediante elementos, comparando el caso base \texttt{M1} entre \texttt{apdl/modelo\_base.mac} y PyMAPDL (\texttt{src/modelo.py} y \texttt{src/referencia.py}), el estudio de convergencia de \texttt{M1}, \texttt{M2}, \texttt{M3} y el estudio param\'etrico de \texttt{P31}, \texttt{P32}, \texttt{P33} sobre la malla \texttt{M2}. Se asumen peque\~nas deformaciones, comportamiento el\'astico lineal e interfaz solidaria entre capas. Como referencia anal\'itica de viga se contrasta la teor\'ia de Euler--Bernoulli con secci\'on transformada homog\'enea:
+\begin{equation}
+\delta_{\text{EB}} = \frac{5 q L^4}{384 (EI)_{\text{eq}}}.
+\end{equation}
+Las sesiones MAPDL se gestionan de forma controlada y reproducible.
 
-\section{Resultados y verificación}
-Inserte la tabla y figura solicitadas, con unidades. Identifique archivos, pruebas, tolerancias y resultados; no copie salidas de ejemplo.
+\section{Resultados y verificaci\'on}
+El postproceso \texttt{src/postproceso.py} consolid\'o \texttt{verificacion.csv}, \texttt{tabla\_convergencia.csv} y \texttt{figures/convergencia\_flecha.png}. En \texttt{M1}, resultando en $320$ elementos y $369$ nodos, la resultante nodal en la cara superior es $-40\,000\text{ N}$ y la suma de reacciones $R_{Ay} + R_{By}$ es $40\,000\text{ N}$, con tolerancias de $10^{-6}\text{ N}$ y $0.01\text{ N}$, con coincidencia exacta entre APDL y PyMAPDL en $u_c = -3.93083\text{ mm}$, $R_{Ay} = R_{By} = 20\,000\text{ N}$, $\sigma_{x,\text{madera}} = 1.46394\text{ MPa}$ y $\sigma_{x,\text{concreto}} = -4.40131\text{ MPa}$. Los casos \texttt{P31} ($u_c = -5.16239\text{ mm}$), \texttt{P32} ($u_c = -4.73826\text{ mm}$) y \texttt{P33} ($u_c = -4.4365\text{ mm}$) cumplen escalamiento lineal dentro de $0.0001\text{ mm}$.
 
-\section{Interpretación y conclusiones}
-Relacione la evidencia con la pregunta, explique discrepancias y declare límites.
+\begin{table}[htbp]
+\centering
+\caption{Convergencia de malla en \texttt{tabla\_convergencia.csv}.}
+\begin{tabular}{lrrrrr}
+\toprule
+Malla & Elem. & Nodos & $u_c$ [mm] & $\sigma_{x,\text{m}}$ [MPa] & $\sigma_{x,\text{c}}$ [MPa] \\
+\midrule
+M1 & 320 & 369 & -3.930829 & 1.463936 & -4.401307 \\
+M2 & 1280 & 1377 & -3.948547 & 1.465507 & -4.405954 \\
+M3 & 5120 & 5313 & -3.964161 & 1.465900 & -4.407117 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\section*{Declaración de uso de IA}
-Indique herramienta, propósito, contenido incorporado y comprobación. Si no utilizó IA, declárelo.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/convergencia_flecha.png}
+\caption{Convergencia de $|u_c|$ frente al n\'umero de elementos y referencia Euler--Bernoulli.}
+\end{figure}
 
-% Cite solo las fuentes efectivamente utilizadas. No deje citas de relleno.
+\section{Interpretaci\'on y conclusiones}
+Entre \texttt{M2} y \texttt{M3}, $|u_c|$ var\'ia $0.015614\text{ mm}$ ($0.395\%$) y las tensiones axiales cambian menos de $0.03\%$, por lo que \texttt{M2} ofrece un balance adecuado entre precisi\'on y costo computacional para el estudio param\'etrico. La flecha num\'erica super\'o ligeramente la estimaci\'on Euler--Bernoulli ($3.82966\text{ mm}$ en magnitud, diferencia de $3.10\%$ en \texttt{M2}) debido a la deformaci\'on por cortante y efectos 2D. Como limitaci\'on, el modelo no representa no linealidades materiales, da\~no interfacial ni concentraciones locales tridimensionales en apoyos.
+
+\section*{Declaraci\'on de uso de IA}
+Se utiliz\'o inteligencia artificial para la creaci\'on de los c\'odigos dentro de la carpeta \texttt{src}, tanto de Python como de ANSYS, as\'i como para los c\'odigos de \LaTeX{} destinados a la creaci\'on de los archivos de informe y defensa; adem\'as, se utiliz\'o como apoyo para el entendimiento de los datos.
+
 \bibliographystyle{plain}
 \bibliography{referencias}
 \end{document}
