@@ -1,0 +1,23 @@
+caso,prueba,valor,referencia,tolerancia,unidad,cumple,observacion
+CONV_M1,resultante_nodal,-40000,-40000,1e-06,N,SI,Analitica: suma fuerzas superiores = -q*L
+CONV_M1,equilibrio_reacciones,40000,40000,0.01,N,SI,Analitica: RAy + RBy = q*L
+M1_APDL_vs_PY,apdl_vs_py_u_c_mm,-3.93083,-3.93083,1e-05,mm,SI,Consistencia APDL vs PyMAPDL en M1
+M1_APDL_vs_PY,apdl_vs_py_RAy_N,20000,20000,0.001,N,SI,Consistencia APDL vs PyMAPDL en M1
+M1_APDL_vs_PY,apdl_vs_py_RBy_N,20000,20000,0.001,N,SI,Consistencia APDL vs PyMAPDL en M1
+M1_APDL_vs_PY,apdl_vs_py_sx_m_MPa,1.46394,1.46394,1e-05,MPa,SI,Consistencia APDL vs PyMAPDL en M1
+M1_APDL_vs_PY,apdl_vs_py_sx_c_MPa,-4.40131,-4.40131,1e-05,MPa,SI,Consistencia APDL vs PyMAPDL en M1
+M2_vs_M3,convergencia_u_c_mm,-3.96416,-3.94855,0.05,mm,SI,Variacion entre mallas M2 y M3
+M2_vs_M3,convergencia_sx_m_MPa,1.4659,1.46551,0.05,MPa,SI,Variacion entre mallas M2 y M3
+M2_vs_M3,convergencia_sx_c_MPa,-4.40712,-4.40595,0.05,MPa,SI,Variacion entre mallas M2 y M3
+P31,escalamiento_lineal_u_c,-5.16239,-5.16239,0.0001,mm,SI,Linealidad con q a Ec=24000.0 MPa
+P32,escalamiento_lineal_u_c,-4.73826,-4.73826,0.0001,mm,SI,Linealidad con q a Ec=30000.0 MPa
+P33,escalamiento_lineal_u_c,-4.4365,-4.4365,0.0001,mm,SI,Linealidad con q a Ec=36000.0 MPa
+CONV_M1,eb_vs_2d_flecha,3.93083,3.82966,0.15,mm,SI,Analitica Euler-Bernoulli vs 2D (incluye cortante)
+CONV_M1,eb_vs_2d_sx_m,1.46394,1.47059,0.1,MPa,SI,Analitica Euler-Bernoulli vs 2D en madera
+CONV_M1,eb_vs_2d_sx_c,-4.40131,-4.41176,0.15,MPa,SI,Analitica Euler-Bernoulli vs 2D en concreto
+CONV_M2,eb_vs_2d_flecha,3.94855,3.82966,0.15,mm,SI,Analitica Euler-Bernoulli vs 2D (incluye cortante)
+CONV_M2,eb_vs_2d_sx_m,1.46551,1.47059,0.1,MPa,SI,Analitica Euler-Bernoulli vs 2D en madera
+CONV_M2,eb_vs_2d_sx_c,-4.40595,-4.41176,0.15,MPa,SI,Analitica Euler-Bernoulli vs 2D en concreto
+CONV_M3,eb_vs_2d_flecha,3.96416,3.82966,0.15,mm,SI,Analitica Euler-Bernoulli vs 2D (incluye cortante)
+CONV_M3,eb_vs_2d_sx_m,1.4659,1.47059,0.1,MPa,SI,Analitica Euler-Bernoulli vs 2D en madera
+CONV_M3,eb_vs_2d_sx_c,-4.40712,-4.41176,0.15,MPa,SI,Analitica Euler-Bernoulli vs 2D en concreto
