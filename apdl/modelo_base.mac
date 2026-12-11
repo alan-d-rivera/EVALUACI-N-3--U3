@@ -1,0 +1,78 @@
+/CLEAR,START
+! Caso base M1: unidades N, mm, MPa; fuerzas hacia -Y.
+LARGO=5000
+ANCHO=200
+HMAD=300
+HCON=100
+EMAD=10000
+ECON=30000
+CARGAQ=8
+NX=40
+NYM=6
+NYC=2
+
+/PREP7
+! Elemento 2D de 4 nodos con tension plana y espesor
+ET,1,PLANE182
+KEYOPT,1,1,2
+KEYOPT,1,3,3
+R,1,ANCHO
+
+! Materiales: 1 = madera, 2 = concreto
+MP,EX,1,EMAD
+MP,PRXY,1,0.3
+MP,EX,2,ECON
+MP,PRXY,2,0.2
+
+TYPE,1
+REAL,1
+/INPUT,malla_base,mac
+
+! Condiciones de borde: apoyo fijo en A (nodo 1) y rodillo en B (nodo NROD)
+ALLSEL,ALL
+D,1,UX,0
+D,1,UY,0
+D,NROD,UY,0
+
+! Peso propio desactivado y fuerzas nodales consistentes en fibra superior
+ACEL,0,0,0
+*DO,II,0,NX
+  NID=NYTOT*(NX+1)+II+1
+  *IF,II,EQ,0,OR,II,EQ,NX,THEN
+    F,NID,FY,-0.5*CARGAQ*DX
+  *ELSE
+    F,NID,FY,-CARGAQ*DX
+  *ENDIF
+*ENDDO
+ALLSEL,ALL
+FINISH
+
+/SOLU
+ANTYPE,STATIC
+NLGEOM,OFF
+OUTRES,ALL,ALL
+SOLVE
+FINISH
+
+/POST1
+SET,LAST
+RSYS,0
+ALLSEL,ALL
+
+! Desplazamiento vertical central y reacciones en apoyos
+*GET,UMID,NODE,NMID,U,Y
+*GET,RAY,NODE,1,RF,FY
+*GET,RBY,NODE,NROD,RF,FY
+
+! Tension SX en madera (MAT=1) sin promediar en la interfaz
+ESEL,S,MAT,,1
+NSLE,S
+*GET,SXM,NODE,NPMAD,S,X
+
+! Tension SX en concreto (MAT=2) sin promediar en la interfaz
+ESEL,S,MAT,,2
+NSLE,S
+*GET,SXC,NODE,NPCON,S,X
+
+ALLSEL,ALL
+FINISH
